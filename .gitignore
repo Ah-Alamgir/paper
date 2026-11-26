@@ -1,0 +1,23 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# LaTeX build intermediates (keep main.tex, references.bib, and compiled main.pdf!)
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Temporary OS/editor files
+.DS_Store
+*.swp
+results/cache/

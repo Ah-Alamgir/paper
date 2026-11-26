@@ -1,0 +1,299 @@
+\documentclass[journal]{IEEEtran}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{cite}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{siunitx}
+
+\sisetup{detect-all}
+
+\begin{document}
+
+\title{Length-Scale-Constrained Conjugate Thermo-Fluid Topology Optimization of EV Battery Cold Plates under Spatially Non-Uniform Fast-Charging Heat Generation}
+
+\author{Alamgir~Md~Abu~Hanif%
+\thanks{A. M. A. Hanif is an Independent Researcher, Republic of Korea (e-mail: alamgir.hanif@research.kr).}}
+
+\markboth{PREPRINT SUBMITTED TO IEEE TRANSACTIONS}%
+{Hanif: Length-Scale-Constrained Conjugate Thermo-Fluid Topology Optimization of EV Battery Cold Plates}
+
+\maketitle
+
+\begin{abstract}
+Extreme fast charging (4C and above) of large-format pouch lithium-ion cells in electric vehicles (EVs) induces severe, spatially non-uniform heat generation concentrated near the current-collecting tabs due to ohmic constriction and interfacial contact resistance. Conventional parallel and serpentine liquid cold plates struggle to suppress these localized tab hotspots without incurring prohibitive hydraulic pumping penalties or pack-level temperature gradients exceeding the \SI{5.0}{K} degradation threshold. Meanwhile, existing density-based thermo-fluid topology optimization (TO) approaches frequently assume spatially uniform heat loads or rely on unconstrained single-projection mean-temperature objectives that generate fragile, sub-millimeter gray-scale micro-channels vulnerable to manufacturing tolerances. This paper proposes a length-scale-constrained, multi-objective robust conjugate thermo-fluid topology optimization framework (\texttt{LS-RTO}) for EV pouch-cell aluminum cold plates. The physical system is modeled via a staggered-grid 2.5D depth-averaged steady incompressible Navier--Stokes--Brinkman solver coupled to a two-layer conjugate advection--diffusion energy model driven by a Bernardi electrochemical-ohmic fast-charging heat source. To directly suppress localized tab peaks while guaranteeing manufacturability, \texttt{LS-RTO} integrates Helmholtz partial-differential-equation (PDE) density filtering with a three-field eroded--blueprint--dilated Heaviside projection and minimizes a Kreisselmeier--Steinhauser worst-case functional combining $p$-norm peak temperature excess ($p=10$), spatial temperature variance ($\sigma_T^2$), and flow-weighted pressure drop ($\Delta P$) using exact discrete adjoint sensitivities and the Method of Moving Asymptotes (MMA). %%ABSTRACT_NUMBERS%%
+\end{abstract}
+
+\begin{IEEEkeywords}
+Battery thermal management system (BTMS), conjugate heat transfer, discrete adjoint sensitivity, electric vehicle (EV) fast charging, length-scale control, liquid cold plate, robust topology optimization.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\subsection{Thermal Bottlenecks in Extreme Fast Charging of EV Pouch Cells}
+\IEEEPARstart{R}{educing} recharging times to under \SI{15}{min} (corresponding to continuous charging rates of 3C--4C) is a decisive technological milestone for mainstream electric vehicle (EV) adoption~\cite{tomaszewska2019lithium,wu2019critical}. However, aggressive fast charging subjects large-format lithium-ion pouch cells to intense internal heat generation governed by irreversible ohmic Joule losses, charge-transfer overpotentials, and reversible entropic reaction heat~\cite{bernardi1985general,panchal2016experimental}. Crucially, calorimetric and electro-thermal imaging studies demonstrate that heat generation across pouch cells is strongly non-uniform in space~\cite{panchal2016experimental,liu2023nonuniform}. Because hundreds of amperes of charging current converge from wide coated electrode foils into narrow metallic current-collecting tabs, localized current crowding and weld constriction elevate the volumetric and areal heat flux near the positive aluminum cathode tab and negative copper anode tab to $2.8\times$--$3.5\times$ the cell-core average~\cite{tomaszewska2019lithium,liu2023nonuniform}.
+
+If left unmitigated by the battery thermal management system (BTMS), these localized tab hotspots push local electrode temperatures past \SI{313.15}{K} (\SI{40}{\degreeCelsius}), accelerating solid-electrolyte interphase (SEI) growth, transition-metal dissolution, and localized lithium plating gradients~\cite{deng2018effects,wu2019critical}. Equally critical is the intrapack and intracell temperature spread $\Delta T_{\max} = T_{\max} - T_{\min}$: automotive pack design guidelines strictly require $\Delta T_{\max} < \SI{5.0}{K}$ across every cell contact surface so that thermally induced state-of-charge (SoC) imbalances and differential aging do not degrade usable pack capacity~\cite{chen2016comparison,deng2018effects}. Indirect liquid cooling via stamped or CNC-machined aluminum cold plates carrying water--ethylene glycol coolant remains the dominant industrial BTMS architecture owing to its electrical isolation, structural integration, leakage safety, and compact packaging~\cite{chen2016comparison,wu2019critical}. Nevertheless, conventional cold-plate flow configurations face a fundamental thermo-hydraulic dilemma. Straight parallel mini-channel headers exhibit low hydraulic resistance but suffer severe manifold flow maldistribution, starving peripheral channels situated beneath edge-mounted tabs~\cite{deng2018effects,mo2021topology}. Conversely, multi-pass serpentine channels enforce high coolant velocities and eliminate parallel maldistribution, yet incur nearly an order-of-magnitude increase in pressure drop $\Delta P$ while progressively warming the coolant stream toward downstream tab regions~\cite{chen2016comparison,wu2024topological}.
+
+\subsection{Fluid and Conjugate Heat Transfer Topology Optimization}
+Density-based topology optimization (TO), pioneered for Stokes flow by Borrvall and Petersson~\cite{borrvall2003topology} via Brinkman darcy-type impermeability penalization, removes geometric restrictions by allowing fluid channels and solid fins to nucleate, branch, and merge freely across a design domain. Gersborg-Hansen \emph{et al.}~\cite{gersborghansen2005topology} and Olesen \emph{et al.}~\cite{olesen2006high} extended Brinkman-penalized fluid TO to laminar channel flows and steady incompressible Navier--Stokes equations with inertial transport. Coupling fluid momentum optimization with convective--conductive energy transport subsequently enabled conjugate heat transfer (CHT) topology optimization~\cite{alexandersen2014topology,subramaniam2019topology,alexandersen2020review}. In particular, Alexandersen \emph{et al.}~\cite{alexandersen2014topology,alexandersen2016large} demonstrated that Rational Approximation of Material Properties (RAMP) interpolations for both Brinkman impermeability and effective thermal conductivity prevent artificial numerical exploitation of intermediate porous-conductive gray elements.
+
+Because fully resolved three-dimensional (3D) CHT topology optimization entails millions of degrees of freedom per iteration~\cite{alexandersen2016large,alexandersen2020review}, reduced-order 2.5D (pseudo-3D) thermo-fluid formulations have emerged as a rigorous and computationally tractable alternative for thin planar heat sinks and cold plates~\cite{haertel2018topology,zeng2018experimental,yan2019topology}. By depth-averaging the out-of-plane parabolic velocity profile to capture top-and-bottom wall Poiseuille shear ($12\mu_f / H_c^2$) and coupling an active fin--channel thermo-fluid layer to a solid heat-spreading baseplate, two-layer 2.5D models accurately reproduce 3D conjugate fin effects and hydraulic resistance at a small fraction of the computational cost~\cite{haertel2018topology,yan2019topology}, with experimental validation confirming strong thermo-hydraulic agreement in forced-convection mini-channel heat sinks~\cite{zeng2018experimental}.
+
+\subsection{EV Cold-Plate Topology Optimization and Manufacturability Gaps}
+Building on CHT TO, several recent investigations have explored topological cold-plate synthesis for EV lithium-ion batteries. Mo \emph{et al.}~\cite{mo2021topology} demonstrated via numerical and experimental testing that Brinkman-optimized cooling plates markedly reduce pressure drop and maximum temperature relative to conventional baffled channels. Ren \emph{et al.}~\cite{ren2024liquid} combined topology optimization with bionic branching simplifications to lower cold-plate thermal resistance, while Lee~\cite{lee2025thermofluid} investigated pack-level thermo-fluid cooling plate layouts for EV modules. Recognizing that battery heating is spatially heterogeneous, Wu \emph{et al.}~\cite{wu2024topological} studied cold-plate TO under non-uniform heat sources, and Wang \emph{et al.}~\cite{wang2025multi} formulated multi-objective cold-plate TO balancing mean thermal exchange and hydraulic dissipation.
+
+Despite these advances, three critical scientific and engineering gaps persist in EV cold-plate topology optimization:
+\begin{enumerate}
+    \item \emph{Mean-Temperature Objectives vs. Localized Fast-Charging Tab Hotspots:} Most CHT TO formulations minimize domain-averaged temperature or total thermal compliance~\cite{haertel2018topology,subramaniam2019topology,mo2021topology}. Under 4C pouch-cell fast charging, minimizing spatial mean temperature over-allocates coolant to broad central zones while tolerating sharp, localized temperature spikes directly beneath the positive and negative tabs.
+    \item \emph{Absence of Minimum Feature Length-Scale Guarantees:} Standard single-projection density TO without explicit geometric robustness tends to form sub-millimeter feathery micro-channels, razor-thin fin tips, and residual gray-scale transition zones to maximize wetted surface area~\cite{alexandersen2020review,lazarov2016length}. In automotive cold-plate manufacturing---whether via progressive sheet-metal stamping and brazing or high-speed CNC milling---minimum channel and fin widths of several millimeters are mandatory to prevent brazing filler blockage, tool breakage, and excessive sensitivity to etching or machining tolerances.
+    \item \emph{Vulnerability to Dimensional Fabrication Perturbations:} While Helmholtz PDE filtering~\cite{lazarov2011filters} combined with eroded--intermediate--dilated robust Heaviside projection~\cite{wang2011projection,lazarov2016length} is well established in solid mechanics and photonics, its integration with nonlinear inertial 2.5D Navier--Stokes--Brinkman CHT discrete adjoints and $p$-norm hotspot control under spatially non-uniform battery fast-charging loads remains systematically unexplored.
+\end{enumerate}
+
+\subsection{Contributions of This Work}
+To bridge these gaps, this work develops and validates \texttt{LS-RTO}, a length-scale-constrained, multi-objective robust conjugate thermo-fluid topology optimization framework tailored for EV battery cold plates under extreme fast charging. The primary contributions are fourfold:
+\begin{itemize}
+    \item \textbf{Electro-Thermal Coupled 2.5D Conjugate Cold-Plate Model:} We formulate a staggered Marker-and-Cell (MAC) steady incompressible 2.5D Navier--Stokes--Brinkman flow solver coupled to a two-layer aluminum baseplate and fin--channel advection--diffusion energy model, incorporating developing laminar Graetz--L\'{e}v\^{e}que interfacial convection and a Bernardi electrochemical-ohmic 4C pouch-cell heat source with realistic positive (Al) and negative (Cu) tab current-crowding hotspots.
+    \item \textbf{Hotspot-Targeted Multi-Objective Robust Formulation (\texttt{LS-RTO}):} We synthesize a Kreisselmeier--Steinhauser (KS) worst-case objective over eroded, blueprint, and dilated Heaviside realizations ($\eta \in \{0.68, 0.50, 0.32\}$) regularized by a Helmholtz PDE filter, simultaneously minimizing $p$-norm peak temperature excess ($p=10$), spatial temperature variance ($\sigma_T^2$), and hydraulic pressure drop ($\Delta P$) via Svanberg's Method of Moving Asymptotes (MMA)~\cite{svanberg1987method}.
+    \item \textbf{Exact Coupled Discrete Adjoint Sensitivity Engine:} Using $C^\infty$-smooth upwind convective flux regularizations and analytical transposed-Jacobian factorizations, we derive an exact discrete adjoint solver verified to within $\sim 10^{-5}$ relative error against central finite differences while requiring less than \SI{15}{ms} of additional overhead per forward LU solve.
+    \item \textbf{Comprehensive Benchmarking, Parametric Sweeps, and Tolerance Verification:} Through volume-matched ($V_f = 0.50$) comparisons against parallel, serpentine, uniform-heat TO, and unconstrained non-uniform TO cold plates across $\mathrm{Re} \in [200, 1000]$, charging rates of 2C--4C, component-wise ablations, and physical signed-distance wall perturbations ($\delta_m \in [-0.50, +0.50]\,\si{mm}$), we demonstrate simultaneous hotspot suppression, pack-grade thermal uniformity, superior thermo-hydraulic performance evaluation criteria ($\mathrm{PEC}$), and dimensional tolerance insensitivity.
+\end{itemize}
+
+\section{Physical System and Coupled 2.5D Conjugate Thermo-Fluid Modeling}
+
+\subsection{Cold-Plate Architecture and Thermophysical Properties}
+We consider a liquid-cooled aluminum 6061-T6 cold plate servicing a large-format \SI{60}{Ah} NMC811/graphite EV pouch-cell module over a rectangular planform $\Omega = [0, L_x] \times [0, L_y]$ with streamwise length $L_x = \SI{160.0}{mm}$ and spanwise width $L_y = \SI{100.0}{mm}$, as illustrated in Fig.~\ref{fig:fig1}(a). The cold plate comprises a continuous stamped aluminum battery-contact baseplate of thickness $H_b = \SI{1.2}{mm}$ integrally bonded to an internal fin--channel cavity of uniform depth $H_c = \SI{3.0}{mm}$. A 50/50 (by volume) water--ethylene glycol coolant enters at $T_{\mathrm{in}} = \SI{298.15}{K}$ (\SI{25.0}{\degreeCelsius}) through a centered left inlet port $\Gamma_{\mathrm{in}} = \{x=0,\; y \in [40, 60]\,\si{mm}\}$ of width $W_{\mathrm{port}} = \SI{20.0}{mm}$ (hydraulic diameter $D_h = 2 W_{\mathrm{port}} H_c / (W_{\mathrm{port}} + H_c) = \SI{5.217}{mm}$) and exits through a symmetric right outlet port $\Gamma_{\mathrm{out}} = \{x=L_x,\; y \in [40, 60]\,\si{mm}\}$ at reference gauge pressure $p_{\mathrm{out}} = \SI{0}{Pa}$. Small passive fluid buffer pads ($\SI{4}{mm} \times \SI{20}{mm}$) immediately inside $\Gamma_{\mathrm{in}}$ and $\Gamma_{\mathrm{out}}$ ensure unobstructed manifold entry and exit, leaving the remaining interior $\Omega_{\mathrm{des}} \subset \Omega$ completely free for solid/fluid topological synthesis. All geometric, thermophysical, and interpolation parameters are summarized in Table~\ref{tab:params}.
+
+\begin{table}[!t]
+\centering
+\caption{Geometric, Thermophysical, and Numerical Model Parameters}
+\label{tab:params}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcl}
+\toprule
+\textbf{Category} & \textbf{Parameter} & \textbf{Symbol} & \textbf{Value / Unit} \\
+\midrule
+\multirow{5}{*}{Geometry} 
+ & Cold-plate planform length, width & $L_x, L_y$ & \SI{160.0}{mm}, \SI{100.0}{mm} \\
+ & Internal channel / fin cavity height & $H_c$ & \SI{3.0}{mm} \\
+ & Aluminum contact baseplate thickness & $H_b$ & \SI{1.2}{mm} \\
+ & Inlet / outlet port width & $W_{\mathrm{port}}$ & \SI{20.0}{mm} \\
+ & Port hydraulic diameter & $D_h$ & \SI{5.217}{mm} \\
+\midrule
+\multirow{5}{*}{Coolant (50/50 WEG)} 
+ & Density & $\rho_f$ & \SI{1065.0}{kg/m^3} \\
+ & Dynamic viscosity & $\mu_f$ & \SI{3.35e-3}{Pa.s} \\
+ & Specific heat capacity & $c_{p,f}$ & \SI{3350.0}{J/(kg.K)} \\
+ & Thermal conductivity & $k_f$ & \SI{0.42}{W/(m.K)} \\
+ & Prandtl number, inlet temperature & $\mathrm{Pr}, T_{\mathrm{in}}$ & $26.72$, \SI{298.15}{K} \\
+\midrule
+\multirow{2}{*}{Solid (Al 6061-T6)} 
+ & Density & $\rho_s$ & \SI{2700.0}{kg/m^3} \\
+ & Thermal conductivity & $k_s$ & \SI{205.0}{W/(m.K)} \\
+\midrule
+\multirow{5}{*}{TO \& RAMP} 
+ & Max. Brinkman solid impermeability & $\alpha_{\max}$ & \SI{3.5e6}{Pa.s/m^2} \\
+ & RAMP convexity (flow, conductivity, vert.) & $q_\alpha, q_k, q_h$ & $0.06, 0.08, 0.10$ \\
+ & Target fluid volume fraction & $V_f^*$ & $0.50$ \\
+ & Helmholtz filter radius & $R_f$ & \SI{4.2}{mm} \\
+ & Robust projection thresholds & $\eta_e, \eta_b, \eta_d$ & $0.68, 0.50, 0.32$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Spatially Non-Uniform Fast-Charging Heat Generation Model}
+Following Bernardi's general electrochemical energy balance~\cite{bernardi1985general} extended to spatially distributed pouch-cell current collectors~\cite{panchal2016experimental,liu2023nonuniform}, the areal heat flux $q''(x,y; C_r)$ [\si{W/m^2}] entering the cold-plate baseplate at charging C-rate $C_r \in \{2\mathrm{C}, 3\mathrm{C}, 4\mathrm{C}\}$ decomposes into quadratic irreversible ohmic/polarization losses and linear reversible entropic heat:
+\begin{equation}
+q''(x,y; C_r) = \left(\frac{C_r}{4}\right)^2 \!\Big[ q''_{\mathrm{core}}(x,y) + q''_{\mathrm{tabs}}(x,y) \Big] + \left(\frac{C_r}{4}\right) q''_{0,\mathrm{rev}},
+\label{eq:q_total}
+\end{equation}
+where $q''_{0,\mathrm{rev}} = \SI{950}{W/m^2}$ represents reversible entropic heating at 4C. Within the active electrode stack, potential drop toward the top tab-edge ($y \to L_y$) induces a gentle core heat gradient:
+\begin{equation}
+q''_{\mathrm{core}}(x,y) = q''_{0,\mathrm{irr}} \left[ 1 + 0.24 \left(\frac{y}{L_y}\right)^2 - 0.08 \left(\frac{2x - L_x}{L_x}\right)^2 \right],
+\label{eq:q_core}
+\end{equation}
+with $q''_{0,\mathrm{irr}} = \SI{6350}{W/m^2}$. Current constriction into the top-mounted positive aluminum tab centered at $(x_+, y_+) = (\SI{34}{mm}, \SI{80}{mm})$ and negative copper tab centered at $(x_-, y_-) = (\SI{126}{mm}, \SI{80}{mm})$ generates intense Gaussian ohmic hotspots:
+\begin{equation}
+\begin{aligned}
+q''_{\mathrm{tabs}}(x,y) = q''_{0,\mathrm{irr}} \sum_{s \in \{+, -\}} A_s \exp\!\Bigg(
+&-\frac{(x - x_s)^2}{2\sigma_x^2} \\
+&- \frac{(y - y_s)^2}{2\sigma_y^2} \Bigg),
+\end{aligned}
+\label{eq:q_tabs}
+\end{equation}
+with spreading scales $(\sigma_x, \sigma_y) = (\SI{15.5}{mm}, \SI{12.5}{mm})$ and tab-crowding amplitudes $A_+ = 4.15$ and $A_- = 3.65$ (reflecting the higher electrical resistivity of the aluminum cathode collector relative to the copper anode collector~\cite{liu2023nonuniform}). %%HEAT_STATS_TEXT%%
+
+\subsection{2.5D Navier--Stokes--Brinkman Hydrodynamic Equations}
+To resolve both planar viscous/inertial flow distribution and out-of-plane wall friction within the thin cavity ($H_c \ll L_x, L_y$), the 3D velocity vector is represented via a parabolic vertical profile $\mathbf{v}_{\mathrm{3D}}(x,y,z) = \frac{6 z (H_c - z)}{H_c^2} \mathbf{u}(x,y)$ for $z \in [0, H_c]$, where $\mathbf{u}(x,y) = (u, v)^\top$ denotes the depth-averaged planar velocity~\cite{gersborghansen2005topology,haertel2018topology,yan2019topology}. Depth-integrating the steady incompressible 3D Navier--Stokes equations across $z \in [0, H_c]$ yields the 2.5D Navier--Stokes--Brinkman momentum and continuity system:
+\begin{align}
+\chi_{\mathrm{in}} \rho_f (\mathbf{u} \cdot \nabla) \mathbf{u} - \mu_f \nabla^2 \mathbf{u} + \alpha(\bar{\gamma}) \mathbf{u} + \nabla p &= \mathbf{0} \quad \text{in } \Omega, \label{eq:nsb_mom} \\
+\nabla \cdot \mathbf{u} &= 0 \quad \text{in } \Omega, \label{eq:nsb_cont}
+\end{align}
+where $\chi_{\mathrm{in}} = \frac{1}{H_c}\int_0^{H_c} \left[\frac{6z(H_c-z)}{H_c^2}\right]^2 dz = \frac{6}{5} = 1.2$ is the exact parabolic momentum-flux correction factor~\cite{zeng2018experimental,yan2019topology}, $p(x,y)$ is the depth-averaged gauge pressure, and $\alpha(\bar{\gamma})$ combines the irreducible 2.5D parallel-plate Poiseuille wall drag $\alpha_{\mathrm{2.5D}} = 12\mu_f / H_c^2$ with Borrvall--Petersson RAMP solid Brinkman penalization~\cite{borrvall2003topology}:
+\begin{equation}
+\alpha(\bar{\gamma}) = \frac{12\mu_f}{H_c^2} + \alpha_{\max} \frac{q_\alpha (1 - \bar{\gamma})}{q_\alpha + \bar{\gamma}}.
+\label{eq:alpha_ramp}
+\end{equation}
+Here $\bar{\gamma}(x,y) \in [0, 1]$ denotes the projected physical fluid volume indicator: in pure fluid channels ($\bar{\gamma} = 1$), $\alpha(1) = 12\mu_f / H_c^2 = \SI{4466.7}{Pa.s/m^2}$ recovers exact Hele-Shaw--Stokes--Navier duct resistance; in pure solid aluminum fins ($\bar{\gamma} = 0$), $\alpha(0) = \alpha_{\mathrm{2.5D}} + \alpha_{\max} \approx \SI{3.504e6}{Pa.s/m^2}$ (Darcy number $\mathrm{Da} = \mu_f / (\alpha_{\max} H_c^2) \approx 1.06 \times 10^{-4}$), suppressing solid-phase seepage below $0.1\%$ of channel velocity.
+
+Hydrodynamic boundary conditions prescribe a fully developed laminar parabolic inflow profile on $\Gamma_{\mathrm{in}}$ parameterized by inlet Reynolds number $\mathrm{Re} = \rho_f U_{\mathrm{in}} D_h / \mu_f$:
+\begin{equation}
+u(0, y) = \frac{3}{2} U_{\mathrm{in}} \left[ 1 - \left(\frac{y - L_y/2}{W_{\mathrm{port}}/2}\right)^2 \right], \quad v(0,y) = 0 \quad \text{on } \Gamma_{\mathrm{in}},
+\label{eq:bc_inlet}
+\end{equation}
+a zero-normal-traction gauge pressure outflow $-\mu_f \partial_x u + p = 0$, $v = 0$ on $\Gamma_{\mathrm{out}}$, and no-slip impermeable conditions $\mathbf{u} = \mathbf{0}$ along $\partial\Omega \setminus (\Gamma_{\mathrm{in}} \cup \Gamma_{\mathrm{out}})$.
+
+\subsection{Two-Layer 2.5D Conjugate Advection--Diffusion Energy Model}
+Single-field 2D thermal models conflate bulk coolant temperature with battery-wall temperature, artificially pinning minimum plate temperature to $T_{\mathrm{in}}$ at the inlet jet. To capture realistic lateral heat spreading in the aluminum contact substrate alongside solid-fin extended-surface conduction and developing coolant convection, we formulate a coupled two-layer 2.5D conjugate energy balance~\cite{yan2019topology} for the baseplate temperature $T_b(x,y)$ and fin--channel layer temperature $T_f(x,y)$:
+\begin{align}
+-\nabla \cdot (H_b k_s \nabla T_b) + h_{\mathrm{int}}(\bar{\gamma}, |\mathbf{u}|)(T_b - T_f) &= q''(x,y), \label{eq:energy_b} \\
+\nabla \cdot (H_c \rho_f c_{p,f} \mathbf{u} T_f) - \nabla \cdot \big(H_c k_{\mathrm{eff}}(\bar{\gamma}) \nabla T_f\big) & \nonumber \\
+-\, h_{\mathrm{int}}(\bar{\gamma}, |\mathbf{u}|)(T_b - T_f) &= 0. \label{eq:energy_f}
+\end{align}
+In-plane thermal conductivity in the fin--channel layer is interpolated via a convex RAMP law~\cite{alexandersen2014topology}:
+\begin{equation}
+k_{\mathrm{eff}}(\bar{\gamma}) = k_f + (k_s - k_f) \frac{q_k (1 - \bar{\gamma})}{q_k + \bar{\gamma}},
+\label{eq:keff_ramp}
+\end{equation}
+while vertical thermal coupling $h_{\mathrm{int}}(\bar{\gamma}, |\mathbf{u}|)$ interpolates between solid fin-root conductance $h_{s,\mathrm{vert}} = \SI{2.5e4}{W/(m^2.K)}$ at $\bar{\gamma}=0$ and velocity-dependent laminar developing channel convection $h_f(|\mathbf{u}|)$ at $\bar{\gamma}=1$:
+\begin{equation}
+h_{\mathrm{int}}(\bar{\gamma}, |\mathbf{u}|) = \bar{\gamma}^{p_h} h_f(|\mathbf{u}|) + \frac{q_h (1 - \bar{\gamma})}{q_h + \bar{\gamma}} h_{s,\mathrm{vert}}.
+\label{eq:hint_interp}
+\end{equation}
+Because 50/50 water--ethylene glycol has a high Prandtl number ($\mathrm{Pr} = 26.72$), thermal boundary layers remain in the thermally developing Graetz--L\'{e}v\^{e}que regime throughout the \SI{160}{mm} plate length ($L_{\mathrm{th}} \approx 0.05\,\mathrm{Re}\,\mathrm{Pr}\,D_h > \SI{3.5}{m}$). Accordingly, $h_f(|\mathbf{u}|) = \frac{k_f}{2H_c} \mathrm{Nu}_{\mathrm{loc}}(|\mathbf{u}|)$ incorporates local boundary-layer thinning via:
+\begin{equation}
+\mathrm{Nu}_{\mathrm{loc}}(|\mathbf{u}|) = 7.54 + 0.664 \,\mathrm{Pr}^{1/3} \left(\frac{\rho_f |\mathbf{u}|_{\epsilon} H_c}{\mu_f}\right)^{1/2},
+\label{eq:nu_loc}
+\end{equation}
+where $|\mathbf{u}|_{\epsilon} = \sqrt{u_c^2 + v_c^2 + \epsilon_{\mathrm{vel}}^2}$ ($\epsilon_{\mathrm{vel}} = \SI{e-3}{m/s}$) preserves $C^\infty$ differentiability at stagnation points. Adiabatic conditions ($\nabla T_b \cdot \mathbf{n} = 0$, $\nabla T_f \cdot \mathbf{n} = 0$) hold on all solid perimeter walls, $T_f = T_{\mathrm{in}}$ enters across $\Gamma_{\mathrm{in}}$ via Danckwerts advective--conductive influx, and convective outflow ($\partial_x T_f = 0$) holds on $\Gamma_{\mathrm{out}}$. Summing \eqref{eq:energy_b} and \eqref{eq:energy_f} over $\Omega$ cancels $h_{\mathrm{int}}(T_b - T_f)$ identically, guaranteeing exact global conservation of thermal energy.
+
+\section{Proposed Length-Scale-Constrained Robust Topology Optimization (\texttt{LS-RTO})}
+
+\subsection{Helmholtz PDE Filtering and Robust Three-Field Projection}
+To prevent mesh-dependent checkerboarding and enforce minimum manufacturable solid-fin and fluid-channel dimensions, the raw design variable field $\gamma(x,y) \in [0, 1]$ is first regularized via an elliptic Helmholtz PDE filter~\cite{lazarov2011filters} with homogeneous Neumann boundary conditions:
+\begin{equation}
+-r_f^2 \nabla^2 \tilde{\gamma} + \tilde{\gamma} = \gamma \quad \text{in } \Omega, \qquad \nabla \tilde{\gamma} \cdot \mathbf{n} = 0 \quad \text{on } \partial\Omega,
+\label{eq:helmholtz}
+\end{equation}
+where $r_f = R_f / (2\sqrt{3})$ corresponds to physical filter radius $R_f = \SI{4.2}{mm}$. To eliminate gray intermediate densities while safeguarding against over-etching and under-etching fabrication errors, $\tilde{\gamma}$ is mapped into three physical realizations $m \in \{e, b, d\}$---eroded channels ($\eta_e = 0.68$), nominal blueprint ($\eta_b = 0.50$), and dilated channels ($\eta_d = 0.32$)---via the smooth thresholded Heaviside projection~\cite{wang2011projection}:
+\begin{equation}
+\bar{\gamma}^{(m)} = \mathcal{P}_{\beta, \eta_m}(\tilde{\gamma}) = \frac{\tanh(\beta \eta_m) + \tanh\!\big(\beta (\tilde{\gamma} - \eta_m)\big)}{\tanh(\beta \eta_m) + \tanh\!\big(\beta (1 - \eta_m)\big)}.
+\label{eq:heaviside}
+\end{equation}
+When all three realizations share identical solid/fluid topology as sharpness $\beta \to \infty$, the threshold span $\Delta \eta = \eta_e - \eta_b = \eta_b - \eta_d = 0.18$ coupled with $R_f = \SI{4.2}{mm}$ analytically enforces a minimum blueprint feature width on both aluminum fins and coolant channels~\cite{wang2011projection,lazarov2016length}, preventing narrow micro-channels that would pinch off under erosion ($\eta_e$) or thin fin walls that would vanish under dilation ($\eta_d$).
+
+\subsection{Hotspot-Aware Multi-Objective Robust Formulation}
+Because the maximum operator $\max_{\Omega} T_b(x,y)$ is non-differentiable, \texttt{LS-RTO} targets localized tab hotspots via the smooth $p$-norm temperature excess functional ($p = 10$):
+\begin{equation}
+\Theta_p(\mathbf{T}_b) = \left( \frac{1}{N_c} \sum_{i=1}^{N_c} (T_{b,i} - T_{\mathrm{in}})^p \right)^{1/p},
+\label{eq:pnorm}
+\end{equation}
+paired with the spatial temperature variance across the battery-contact interface:
+\begin{equation}
+\sigma_T^2(\mathbf{T}_b) = \frac{1}{N_c} \sum_{i=1}^{N_c} (T_{b,i} - \bar{T}_b)^2, \qquad \bar{T}_b = \frac{1}{N_c} \sum_{i=1}^{N_c} T_{b,i},
+\label{eq:variance}
+\end{equation}
+and the flow-weighted hydraulic pressure drop across $\Gamma_{\mathrm{in}}$:
+\begin{equation}
+\Delta P(\mathbf{w}) = \frac{\int_{\Gamma_{\mathrm{in}}} p(0, y) u_{\mathrm{in}}(y) \, dy}{\int_{\Gamma_{\mathrm{in}}} u_{\mathrm{in}}(y) \, dy}.
+\label{eq:deltap}
+\end{equation}
+For each realization $m \in \{e, b, d\}$, these normalized thermo-hydraulic criteria form the nondimensional scalarized functional:
+\begin{equation}
+J^{(m)} = w_p \frac{\Theta_p(\mathbf{T}_b^{(m)})}{\Theta_{p,0}} + w_\sigma \frac{\sigma_T^2(\mathbf{T}_b^{(m)})}{\sigma_{T,0}^2} + w_P \frac{\Delta P(\mathbf{w}^{(m)})}{\Delta P_0},
+\label{eq:jm}
+\end{equation}
+where $(\Theta_{p,0}, \sigma_{T,0}^2, \Delta P_0)$ are reference scales evaluated on the initial homogeneous porous plate ($\bar{\gamma} = V_f^*$) and $w_p + w_\sigma + w_P = 1$ with nominal weights $(w_p, w_\sigma, w_P) = (0.45, 0.30, 0.25)$.
+
+Worst-case robust optimization over $\{e, b, d\}$ is cast smoothly via Kreisselmeier--Steinhauser (KS) log-sum-exp aggregation ($\rho_{\mathrm{KS}} = 10$):
+\begin{align}
+\min_{\boldsymbol{\gamma} \in [0,1]^{N_c}} \quad & \mathcal{J}_{\mathrm{rob}}(\boldsymbol{\gamma}) = \frac{1}{\rho_{\mathrm{KS}}} \ln\!\left( \frac{1}{|\mathcal{M}|} \sum_{m \in \mathcal{M}} \exp\!\big(\rho_{\mathrm{KS}} J^{(m)}\big) \right) \label{eq:opt_prob} \\
+\text{s.t.} \quad & \mathbf{R}_w(\mathbf{w}^{(m)}, \bar{\boldsymbol{\gamma}}^{(m)}) = \mathbf{0}, \quad \mathbf{K}_T(\mathbf{w}^{(m)}, \bar{\boldsymbol{\gamma}}^{(m)}) \mathbf{T}^{(m)} = \mathbf{f}_T, \nonumber \\
+& g_1(\boldsymbol{\gamma}) = \frac{1}{|\Omega_{\mathrm{des}}|} \sum_{i \in \Omega_{\mathrm{des}}} \bar{\gamma}_i^{(b)} - V_f^* \le 0, \nonumber \\
+& g_2(\boldsymbol{\gamma}) = (V_f^* - \delta_V) - \frac{1}{|\Omega_{\mathrm{des}}|} \sum_{i \in \Omega_{\mathrm{des}}} \bar{\gamma}_i^{(b)} \le 0, \nonumber
+\end{align}
+where enforcing the tight blueprint volume band $V_f^{(b)} \in [V_f^* - \delta_V, V_f^*]$ ($V_f^* = 0.50$, $\delta_V = 0.008$) prevents volume drift between robust and single-field formulations~\cite{wang2011projection}, ensuring strictly volume-matched comparisons across all competing designs.
+
+\subsection{Finite-Volume Discretization and Exact Discrete Adjoint}
+Equations~\eqref{eq:nsb_mom}--\eqref{eq:energy_f} are discretized via conservative finite volumes on a staggered MAC grid of $N_x \times N_y$ square cells ($\Delta x = \Delta y$), eliminating pressure checkerboarding without artificial stabilization. To ensure exact differentiability and quadratic Newton--Raphson convergence of the nonlinear hydrodynamic system $\mathbf{R}_w(\mathbf{w}, \bar{\boldsymbol{\gamma}}) = \mathbf{0}$ (with $\mathbf{w} = [\mathbf{u}; \mathbf{v}; \mathbf{p}]$) as well as monotone stability of convective energy transport, directional upwind operators in both momentum and thermal advection employ the $C^\infty$ hyperbolic smoothing:
+\begin{equation}
+\phi_+(\xi) = \frac{1}{2}\!\left(\xi + \sqrt{\xi^2 + \epsilon_{\mathrm{up}}^2}\right), \qquad \phi_-(\xi) = \xi - \phi_+(\xi),
+\label{eq:smooth_upwind}
+\end{equation}
+with $\epsilon_{\mathrm{up}} = \SI{2e-4}{m/s}$. Face conductivities in \eqref{eq:energy_f} use the exact harmonic mean $k_{i+1/2} = 2 k_i k_{i+1} / (k_i + k_{i+1})$, preserving heat-flux continuity across sharp solid--fluid interfaces.
+
+For each realization $m$, differentiating the discrete Lagrangian $\mathcal{L}^{(m)} = J^{(m)} + (\boldsymbol{\lambda}_T^{(m)})^\top (\mathbf{K}_T \mathbf{T}^{(m)} - \mathbf{f}_T) + (\boldsymbol{\lambda}_w^{(m)})^\top \mathbf{R}_w(\mathbf{w}^{(m)}, \bar{\boldsymbol{\gamma}}^{(m)})$ yields a sequential two-step exact discrete adjoint system:
+\begin{align}
+\mathbf{K}_T^\top \boldsymbol{\lambda}_T^{(m)} &= -\frac{\partial J^{(m)}}{\partial \mathbf{T}^{(m)}}, \label{eq:adj_T} \\
+\left(\frac{\partial \mathbf{R}_w}{\partial \mathbf{w}^{(m)}}\right)^{\!\top} \boldsymbol{\lambda}_w^{(m)} &= -\frac{\partial J^{(m)}}{\partial \mathbf{w}^{(m)}} - \left(\frac{\partial (\mathbf{K}_T \mathbf{T}^{(m)})}{\partial \mathbf{w}^{(m)}}\right)^{\!\top} \boldsymbol{\lambda}_T^{(m)}. \label{eq:adj_w}
+\end{align}
+Crucially, because the sparse LU factorizations of both $\mathbf{K}_T$ and the converged Newton Jacobian $\partial \mathbf{R}_w / \partial \mathbf{w}^{(m)}$ are already computed during the forward pass (`COLAMD` column pre-ordering in SuperLU), solving \eqref{eq:adj_T} and \eqref{eq:adj_w} via transposed triangular back-substitution adds less than \SI{15}{ms} per realization. The total design gradient then follows by exact chain rule through the KS weights $\omega_m = \exp(\rho_{\mathrm{KS}} J^{(m)}) / \sum_\ell \exp(\rho_{\mathrm{KS}} J^{(\ell)})$, Heaviside derivatives, and symmetric Helmholtz filter $\mathbf{K}_H = \mathbf{I} - r_f^2 \mathbf{L}_{\mathrm{Neu}}$:
+\begin{align}
+\frac{d J^{(m)}}{d \bar{\boldsymbol{\gamma}}^{(m)}} &= \left(\frac{\partial (\mathbf{K}_T \mathbf{T}^{(m)})}{\partial \bar{\boldsymbol{\gamma}}^{(m)}}\right)^{\!\top} \boldsymbol{\lambda}_T^{(m)} + \left(\frac{\partial \mathbf{R}_w}{\partial \bar{\boldsymbol{\gamma}}^{(m)}}\right)^{\!\top} \boldsymbol{\lambda}_w^{(m)}, \label{eq:dj_dgb} \\
+\frac{d \mathcal{J}_{\mathrm{rob}}}{d \boldsymbol{\gamma}} &= \mathbf{K}_H^{-1} \!\left( \sum_{m \in \mathcal{M}} \omega_m \frac{\partial \bar{\boldsymbol{\gamma}}^{(m)}}{\partial \tilde{\boldsymbol{\gamma}}} \odot \frac{d J^{(m)}}{d \bar{\boldsymbol{\gamma}}^{(m)}} \right). \label{eq:dj_dgamma}
+\end{align}
+
+\subsection{Continuation Schedule and Algorithmic Workflow}
+Algorithm~\ref{alg:lsrto} summarizes the complete \texttt{LS-RTO} procedure. Optimization progresses across a six-stage projection continuation schedule $\beta \in \{1, 2, 4, 8, 16, 32\}$. During the initial smooth stages ($\beta \in \{1, 2\}$), macro-channel topology nucleates rapidly on the nominal field; for $\beta \ge 4$, full three-field eroded--blueprint--dilated min-max projection activates to carve crisp, length-scale-protected solid/fluid boundaries while MMA updates $\boldsymbol{\gamma}$ within move limit $\Delta\gamma_{\max} = 0.14$.
+
+\begin{algorithm}[!t]
+\caption{Proposed Length-Scale-Constrained Robust Thermo-Fluid Topology Optimization (\texttt{LS-RTO})}
+\label{alg:lsrto}
+\begin{algorithmic}[1]
+\Require Domain $\Omega$, heat flux $q''(x,y)$, $\mathrm{Re}$, $V_f^* = 0.50$, filter radius $R_f$, thresholds $\boldsymbol{\eta} = (0.68, 0.50, 0.32)$, weights $(w_p, w_\sigma, w_P)$, schedule $\{(\beta_s, K_s)\}_{s=1}^6$.
+\State Initialize $\boldsymbol{\gamma}^{(0)} \leftarrow V_f^*$ in $\Omega_{\mathrm{des}}$ and $1.0$ in passive port pads; pre-factorize Helmholtz matrix $\mathbf{K}_H$; compute porous reference scales $(\Theta_{p,0}, \sigma_{T,0}^2, \Delta P_0)$.
+\For{continuation stage $s = 1, \dots, 6$ with $(\beta_s, K_s)$}
+    \State Reset MMA moving asymptote history; select active set $\mathcal{M}_s = \{b\}$ if $\beta_s < 4$ else $\{e, b, d\}$.
+    \For{iteration $k = 1, \dots, K_s$}
+        \State Filter density: $\tilde{\boldsymbol{\gamma}} \leftarrow \mathbf{K}_H^{-1} \boldsymbol{\gamma}$.
+        \For{each realization $m \in \mathcal{M}_s$}
+            \State Project $\bar{\boldsymbol{\gamma}}^{(m)} \leftarrow \mathcal{P}_{\beta_s, \eta_m}(\tilde{\boldsymbol{\gamma}})$ via \eqref{eq:heaviside}.
+            \State Solve 2.5D Navier--Stokes--Brinkman $\mathbf{R}_w(\mathbf{w}^{(m)}, \bar{\boldsymbol{\gamma}}^{(m)}) = \mathbf{0}$ via warm-started Newton--Raphson; cache LU of $\partial\mathbf{R}_w/\partial\mathbf{w}^{(m)}$.
+            \State Solve two-layer conjugate energy $\mathbf{K}_T \mathbf{T}^{(m)} = \mathbf{f}_T$; cache LU of $\mathbf{K}_T$.
+            \State Evaluate $J^{(m)}$ via \eqref{eq:jm} and solve discrete adjoints \eqref{eq:adj_T}--\eqref{eq:adj_w} for $dJ^{(m)}/d\bar{\boldsymbol{\gamma}}^{(m)}$.
+        \EndFor
+        \State Aggregate KS objective $\mathcal{J}_{\mathrm{rob}}$ and backpropagate $\nabla_{\boldsymbol{\gamma}} \mathcal{J}_{\mathrm{rob}}$ and $\nabla_{\boldsymbol{\gamma}} g_{1,2}$ through $\mathbf{K}_H^{-1}$ via \eqref{eq:dj_dgamma}.
+        \State Update $\boldsymbol{\gamma}$ via two-constraint Svanberg MMA~\cite{svanberg1987method} with move limit $0.14$.
+    \EndFor
+\EndFor
+\State \Return Blueprint topology $\bar{\boldsymbol{\gamma}}^{(b)}$, eroded $\bar{\boldsymbol{\gamma}}^{(e)}$, dilated $\bar{\boldsymbol{\gamma}}^{(d)}$.
+\end{algorithmic}
+\end{algorithm}
+
+\section{Numerical Benchmark Setup, Baselines, and Evaluation Metrics}
+
+\subsection{Baseline Cold-Plate Designs}
+All five cold-plate architectures are evaluated on the identical $\SI{160}{mm} \times \SI{100}{mm} \times \SI{3.0}{mm}$ domain, identical inlet/outlet ports, identical fluid volume fraction ($V_f = 0.50$), and identical coupled 2.5D Navier--Stokes--Brinkman CHT solver:
+\begin{enumerate}
+    \item \textbf{Design A (Conventional Parallel Mini-Channels):} Six equally spaced straight longitudinal channels linked to left distribution and right collection headers, calibrated via signed-distance bisection to exact $V_f = 0.500$.
+    \item \textbf{Design B (Conventional Serpentine Channel):} A continuous six-leg (five U-bend) serpentine path sweeping across the full plate width without header bypass, matched to $V_f = 0.500$.
+    \item \textbf{Design C (Uniform-Heat SIMP/Brinkman TO):} Density-based CHT TO using Helmholtz filtering and Heaviside continuation ($\beta: 1 \to 32$) minimizing weighted mean temperature and pressure drop ($0.72\,\Theta_{\mathrm{mean}}/\Theta_{m,0} + 0.28\,\Delta P/\Delta P_0$) under spatially \emph{uniform} heat flux $q''_{\mathrm{avg}}$, then evaluated under realistic non-uniform 4C tab-peaked heat generation.
+    \item \textbf{Design D (Unconstrained Non-Uniform TO):} Single-projection CHT TO optimized directly under the true 4C non-uniform heat flux $q''(x,y)$, but minimizing standard mean temperature and pressure drop without $p$-norm hotspot aggregation, variance penalization, Helmholtz length-scale filtering, or eroded--dilated robust projection.
+    \item \textbf{Design E (Proposed \texttt{LS-RTO} Cold Plate):} Full multi-objective length-scale-constrained robust topology optimization executed via Algorithm~\ref{alg:lsrto}.
+\end{enumerate}
+
+\subsection{Thermo-Hydraulic and Manufacturability Metrics}
+Cold-plate performance is quantified across ten complementary metrics on the battery-interface substrate temperature $T_b(x,y)$ and hydrodynamic field: peak temperature $T_{\max} = \max_\Omega T_b$, maximum temperature difference $\Delta T_{\max} = T_{\max} - T_{\min}$, spatial standard deviation $\sigma_T$, hydraulic pressure drop $\Delta P$, pumping power $W_{\mathrm{pump}} = \Delta P \cdot \dot{V}_{\mathrm{in}}$, overall conjugate Nusselt number $\mathrm{Nu} = h_{\mathrm{eff}} D_h / k_f$ where $h_{\mathrm{eff}} = q''_{\mathrm{avg}} / (\bar{T}_b - \frac{1}{2}(T_{\mathrm{in}} + T_{\mathrm{out,bulk}}))$, apparent Fanning friction factor $f = \Delta P \, D_h / (2 \rho_f U_{\mathrm{in}}^2 L_x)$, thermo-hydraulic Performance Evaluation Criterion referenced against Design A at the same Reynolds number:
+\begin{equation}
+\mathrm{PEC} = \frac{\mathrm{Nu} / \mathrm{Nu}_0}{(f / f_0)^{1/3}},
+\label{eq:pec}
+\end{equation}
+and Sigmund's measure of non-discreteness (gray-scale fraction)~\cite{wang2011projection}:
+\begin{equation}
+M_{\mathrm{nd}} = \frac{4}{|\Omega_{\mathrm{des}}|} \sum_{i \in \Omega_{\mathrm{des}}} \bar{\gamma}_i (1 - \bar{\gamma}_i) \times 100\%.
+\label{eq:mnd}
+\end{equation}
+Finally, to test fabrication robustness in a parameterization-independent manner, any nominal cold-plate geometry $\bar{\boldsymbol{\gamma}}_{\mathrm{nom}}$ is subjected to physical wall boundary offsets $\delta_m \in [-0.50, +0.50]\,\si{mm}$ computed via Euclidean signed-distance transforms from the $\bar{\gamma}_{\mathrm{nom}} = 0.50$ solid--fluid interface, where $\delta_m < 0$ represents CNC under-milling / under-etching (narrower channels) and $\delta_m > 0$ represents over-etching / over-cutting (wider channels, thinner fins).
+
+%%RESULTS_AND_CONCLUSION%%
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

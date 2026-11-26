@@ -1,0 +1,6 @@
+variant,WLTP_0C_Erec_kWh,WLTP_0C_Qloss_mAh,WLTP_0C_Qplate_mAh,WLTP_0C_MinPhi_mV,WLTP_0C_NetUSD,MuJump_StopDist_m,MuJump_PeakSlip,MuJump_SlipViol_s,CPU_ms
+Proposed HP-PTA,73.34,3.767,0.0,16.2,11.4,183.97,0.313,0.034,1.404
+w/o Anode-Potential Barrier,81.92,3.918,0.055,-8.5,12.87,176.3,0.329,0.035,1.577
+w/o Fast Motor CBF-WSR,73.34,3.767,0.0,16.2,11.4,221.65,1.0,12.996,3.512
+w/o Hydraulic-Lag Lead,73.32,3.758,0.0,15.4,11.4,179.55,0.316,0.034,1.465
+Max-Regen Greedy,91.73,70.393,66.415,-90.9,-17.11,194.28,1.0,13.858,0.039
