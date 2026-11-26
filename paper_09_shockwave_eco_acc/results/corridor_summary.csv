@@ -1,0 +1,13 @@
+traffic,controller,wh_per_km,travel_time_s,stops,rms_jerk
+low,Human IDM,137.99,171.5,0,0.781
+low,Deterministic GLOSA,164.34,233.0,3,1.726
+low,Queue-Unaware Eco-MPC,137.31,173.5,0,0.831
+low,Proposed SI-CC-EcoACC,138.42,237.0,0,0.738
+medium,Human IDM,155.75,247.5,3,1.339
+medium,Deterministic GLOSA,174.73,250.0,5,1.889
+medium,Queue-Unaware Eco-MPC,160.09,249.5,3,1.565
+medium,Proposed SI-CC-EcoACC,149.12,308.0,3,1.167
+high,Human IDM,285.74,319.5,5,1.097
+high,Deterministic GLOSA,283.15,319.5,6,1.247
+high,Queue-Unaware Eco-MPC,284.2,319.5,5,0.964
+high,Proposed SI-CC-EcoACC,256.91,319.5,11,1.949

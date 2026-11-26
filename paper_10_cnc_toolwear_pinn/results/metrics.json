@@ -1,0 +1,127 @@
+{
+  "loco_folds": [
+    {
+      "cutter": "c1",
+      "model": "SVR",
+      "rmse_um": 20.04,
+      "mae_um": 17.5,
+      "mono_viol_pct": 44.09,
+      "cost_per_cut": 0.1462
+    },
+    {
+      "cutter": "c1",
+      "model": "Random Forest",
+      "rmse_um": 16.81,
+      "mae_um": 14.44,
+      "mono_viol_pct": 43.31,
+      "cost_per_cut": 0.1359
+    },
+    {
+      "cutter": "c1",
+      "model": "Unconstrained NN",
+      "rmse_um": 27.11,
+      "mae_um": 22.39,
+      "mono_viol_pct": 43.31,
+      "cost_per_cut": 0.1437
+    },
+    {
+      "cutter": "c1",
+      "model": "Proposed UMI-MSSNN",
+      "rmse_um": 78.73,
+      "mae_um": 73.35,
+      "mono_viol_pct": 0.0,
+      "cost_per_cut": 0.8531
+    },
+    {
+      "cutter": "c4",
+      "model": "SVR",
+      "rmse_um": 19.69,
+      "mae_um": 18.13,
+      "mono_viol_pct": 37.84,
+      "cost_per_cut": 0.1316
+    },
+    {
+      "cutter": "c4",
+      "model": "Random Forest",
+      "rmse_um": 19.36,
+      "mae_um": 17.16,
+      "mono_viol_pct": 32.82,
+      "cost_per_cut": 0.1289
+    },
+    {
+      "cutter": "c4",
+      "model": "Unconstrained NN",
+      "rmse_um": 21.28,
+      "mae_um": 18.69,
+      "mono_viol_pct": 49.03,
+      "cost_per_cut": 0.1479
+    },
+    {
+      "cutter": "c4",
+      "model": "Proposed UMI-MSSNN",
+      "rmse_um": 76.02,
+      "mae_um": 63.92,
+      "mono_viol_pct": 0.0,
+      "cost_per_cut": 0.8531
+    },
+    {
+      "cutter": "c6",
+      "model": "SVR",
+      "rmse_um": 42.22,
+      "mae_um": 28.66,
+      "mono_viol_pct": 47.06,
+      "cost_per_cut": 0.1506
+    },
+    {
+      "cutter": "c6",
+      "model": "Random Forest",
+      "rmse_um": 30.65,
+      "mae_um": 25.78,
+      "mono_viol_pct": 45.33,
+      "cost_per_cut": 0.9184
+    },
+    {
+      "cutter": "c6",
+      "model": "Unconstrained NN",
+      "rmse_um": 24.04,
+      "mae_um": 19.78,
+      "mono_viol_pct": 47.4,
+      "cost_per_cut": 0.1667
+    },
+    {
+      "cutter": "c6",
+      "model": "Proposed UMI-MSSNN",
+      "rmse_um": 103.88,
+      "mae_um": 93.04,
+      "mono_viol_pct": 0.0,
+      "cost_per_cut": 0.9184
+    }
+  ],
+  "mean_metrics": {
+    "Proposed UMI-MSSNN": {
+      "rmse_mean": 86.21,
+      "mae_mean": 76.77,
+      "mono_viol_mean": 0.0,
+      "cost_mean": 0.8749
+    },
+    "Random Forest": {
+      "rmse_mean": 22.27,
+      "mae_mean": 19.13,
+      "mono_viol_mean": 40.49,
+      "cost_mean": 0.3944
+    },
+    "SVR": {
+      "rmse_mean": 27.32,
+      "mae_mean": 21.43,
+      "mono_viol_mean": 43.0,
+      "cost_mean": 0.1428
+    },
+    "Unconstrained NN": {
+      "rmse_mean": 24.14,
+      "mae_mean": 20.29,
+      "mono_viol_mean": 46.58,
+      "cost_mean": 0.1528
+    }
+  },
+  "runtime_s": 11.03
+}

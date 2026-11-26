@@ -1,0 +1,549 @@
+{
+  "skf6205_orders": {
+    "FTF": 0.39830839297332465,
+    "BPFO": 3.584775536759922,
+    "BPFI": 5.415224463240078,
+    "BSF": 2.3567217007148473,
+    "2BSF": 4.713443401429695
+  },
+  "six_task_average": {
+    "DRSN-CW": {
+      "acc_mean": 27.54,
+      "acc_std": 6.08,
+      "f1_mean": 21.5,
+      "train_time_s": 6.728,
+      "infer_ms": 0.0681
+    },
+    "Envelope-SVM": {
+      "acc_mean": 16.8,
+      "acc_std": 1.88,
+      "f1_mean": 11.82,
+      "train_time_s": 0.078,
+      "infer_ms": 0.0831
+    },
+    "Proposed PG-HOCAN": {
+      "acc_mean": 81.42,
+      "acc_std": 3.86,
+      "f1_mean": 81.21,
+      "train_time_s": 28.862,
+      "infer_ms": 0.2114
+    },
+    "Spectral-DANN": {
+      "acc_mean": 27.81,
+      "acc_std": 9.63,
+      "f1_mean": 24.97,
+      "train_time_s": 13.716,
+      "infer_ms": 0.1253
+    },
+    "WDCNN + AdaBN": {
+      "acc_mean": 29.27,
+      "acc_std": 5.95,
+      "f1_mean": 26.85,
+      "train_time_s": 3.02,
+      "infer_ms": 0.0607
+    },
+    "w/o Domain Align.": {
+      "acc_mean": 26.81,
+      "acc_std": 10.93,
+      "f1_mean": 19.81,
+      "train_time_s": 13.333,
+      "infer_ms": 0.2184
+    },
+    "w/o Kinematic Comb": {
+      "acc_mean": 78.75,
+      "acc_std": 5.58,
+      "f1_mean": 78.65,
+      "train_time_s": 26.57,
+      "infer_ms": 0.2072
+    },
+    "w/o Order Tracking": {
+      "acc_mean": 56.88,
+      "acc_std": 7.86,
+      "f1_mean": 57.18,
+      "train_time_s": 27.11,
+      "infer_ms": 0.2211
+    }
+  },
+  "per_task_accuracy": {
+    "T1": {
+      "Envelope-SVM": 16.88,
+      "WDCNN + AdaBN": 25.42,
+      "DRSN-CW": 22.29,
+      "Spectral-DANN": 27.92,
+      "w/o Order Tracking": 48.96,
+      "w/o Kinematic Comb": 71.04,
+      "w/o Domain Align.": 11.88,
+      "Proposed PG-HOCAN": 75.83
+    },
+    "T2": {
+      "Envelope-SVM": 18.33,
+      "WDCNN + AdaBN": 27.08,
+      "DRSN-CW": 30.21,
+      "Spectral-DANN": 18.75,
+      "w/o Order Tracking": 68.33,
+      "w/o Kinematic Comb": 85.62,
+      "w/o Domain Align.": 47.29,
+      "Proposed PG-HOCAN": 85.21
+    },
+    "T3": {
+      "Envelope-SVM": 18.33,
+      "WDCNN + AdaBN": 36.25,
+      "DRSN-CW": 32.5,
+      "Spectral-DANN": 28.75,
+      "w/o Order Tracking": 59.38,
+      "w/o Kinematic Comb": 85.62,
+      "w/o Domain Align.": 29.17,
+      "Proposed PG-HOCAN": 85.42
+    },
+    "T4": {
+      "Envelope-SVM": 18.75,
+      "WDCNN + AdaBN": 38.75,
+      "DRSN-CW": 35.83,
+      "Spectral-DANN": 18.33,
+      "w/o Order Tracking": 64.17,
+      "w/o Kinematic Comb": 80.42,
+      "w/o Domain Align.": 29.79,
+      "Proposed PG-HOCAN": 84.79
+    },
+    "T5": {
+      "Envelope-SVM": 14.17,
+      "WDCNN + AdaBN": 23.96,
+      "DRSN-CW": 17.92,
+      "Spectral-DANN": 47.29,
+      "w/o Order Tracking": 46.46,
+      "w/o Kinematic Comb": 74.58,
+      "w/o Domain Align.": 21.04,
+      "Proposed PG-HOCAN": 77.92
+    },
+    "T6": {
+      "Envelope-SVM": 14.37,
+      "WDCNN + AdaBN": 24.17,
+      "DRSN-CW": 26.46,
+      "Spectral-DANN": 25.83,
+      "w/o Order Tracking": 53.96,
+      "w/o Kinematic Comb": 75.21,
+      "w/o Domain Align.": 21.67,
+      "Proposed PG-HOCAN": 79.38
+    }
+  },
+  "unseen_bearing_014_benchmark": {
+    "Envelope-SVM": {
+      "acc_pct": 25.0,
+      "macro_f1_pct": 10.0
+    },
+    "WDCNN + AdaBN": {
+      "acc_pct": 39.29,
+      "macro_f1_pct": 34.98
+    },
+    "DRSN-CW": {
+      "acc_pct": 35.71,
+      "macro_f1_pct": 29.01
+    },
+    "Spectral-DANN": {
+      "acc_pct": 20.09,
+      "macro_f1_pct": 14.78
+    },
+    "w/o Order Tracking": {
+      "acc_pct": 18.75,
+      "macro_f1_pct": 8.71
+    },
+    "w/o Kinematic Comb": {
+      "acc_pct": 34.38,
+      "macro_f1_pct": 26.85
+    },
+    "w/o Domain Align.": {
+      "acc_pct": 25.0,
+      "macro_f1_pct": 10.0
+    },
+    "Proposed PG-HOCAN": {
+      "acc_pct": 18.75,
+      "macro_f1_pct": 11.22
+    }
+  },
+  "snr_sweep": [
+    {
+      "snr_db": -4.0,
+      "model": "Envelope-SVM",
+      "acc_pct": 12.22
+    },
+    {
+      "snr_db": -4.0,
+      "model": "WDCNN + AdaBN",
+      "acc_pct": 18.06
+    },
+    {
+      "snr_db": -4.0,
+      "model": "DRSN-CW",
+      "acc_pct": 19.17
+    },
+    {
+      "snr_db": -4.0,
+      "model": "Spectral-DANN",
+      "acc_pct": 13.89
+    },
+    {
+      "snr_db": -4.0,
+      "model": "Proposed PG-HOCAN",
+      "acc_pct": 55.0
+    },
+    {
+      "snr_db": -2.0,
+      "model": "Envelope-SVM",
+      "acc_pct": 13.33
+    },
+    {
+      "snr_db": -2.0,
+      "model": "WDCNN + AdaBN",
+      "acc_pct": 20.56
+    },
+    {
+      "snr_db": -2.0,
+      "model": "DRSN-CW",
+      "acc_pct": 24.72
+    },
+    {
+      "snr_db": -2.0,
+      "model": "Spectral-DANN",
+      "acc_pct": 18.06
+    },
+    {
+      "snr_db": -2.0,
+      "model": "Proposed PG-HOCAN",
+      "acc_pct": 65.56
+    },
+    {
+      "snr_db": 0.0,
+      "model": "Envelope-SVM",
+      "acc_pct": 12.78
+    },
+    {
+      "snr_db": 0.0,
+      "model": "WDCNN + AdaBN",
+      "acc_pct": 23.06
+    },
+    {
+      "snr_db": 0.0,
+      "model": "DRSN-CW",
+      "acc_pct": 27.22
+    },
+    {
+      "snr_db": 0.0,
+      "model": "Spectral-DANN",
+      "acc_pct": 30.0
+    },
+    {
+      "snr_db": 0.0,
+      "model": "Proposed PG-HOCAN",
+      "acc_pct": 70.83
+    },
+    {
+      "snr_db": 2.0,
+      "model": "Envelope-SVM",
+      "acc_pct": 16.11
+    },
+    {
+      "snr_db": 2.0,
+      "model": "WDCNN + AdaBN",
+      "acc_pct": 35.83
+    },
+    {
+      "snr_db": 2.0,
+      "model": "DRSN-CW",
+      "acc_pct": 37.5
+    },
+    {
+      "snr_db": 2.0,
+      "model": "Spectral-DANN",
+      "acc_pct": 20.83
+    },
+    {
+      "snr_db": 2.0,
+      "model": "Proposed PG-HOCAN",
+      "acc_pct": 75.83
+    },
+    {
+      "snr_db": 4.0,
+      "model": "Envelope-SVM",
+      "acc_pct": 18.89
+    },
+    {
+      "snr_db": 4.0,
+      "model": "WDCNN + AdaBN",
+      "acc_pct": 27.5
+    },
+    {
+      "snr_db": 4.0,
+      "model": "DRSN-CW",
+      "acc_pct": 39.44
+    },
+    {
+      "snr_db": 4.0,
+      "model": "Spectral-DANN",
+      "acc_pct": 23.33
+    },
+    {
+      "snr_db": 4.0,
+      "model": "Proposed PG-HOCAN",
+      "acc_pct": 78.61
+    },
+    {
+      "snr_db": 6.0,
+      "model": "Envelope-SVM",
+      "acc_pct": 22.22
+    },
+    {
+      "snr_db": 6.0,
+      "model": "WDCNN + AdaBN",
+      "acc_pct": 31.67
+    },
+    {
+      "snr_db": 6.0,
+      "model": "DRSN-CW",
+      "acc_pct": 44.44
+    },
+    {
+      "snr_db": 6.0,
+      "model": "Spectral-DANN",
+      "acc_pct": 19.17
+    },
+    {
+      "snr_db": 6.0,
+      "model": "Proposed PG-HOCAN",
+      "acc_pct": 81.11
+    },
+    {
+      "snr_db": 10.0,
+      "model": "Envelope-SVM",
+      "acc_pct": 24.72
+    },
+    {
+      "snr_db": 10.0,
+      "model": "WDCNN + AdaBN",
+      "acc_pct": 35.0
+    },
+    {
+      "snr_db": 10.0,
+      "model": "DRSN-CW",
+      "acc_pct": 42.22
+    },
+    {
+      "snr_db": 10.0,
+      "model": "Spectral-DANN",
+      "acc_pct": 40.28
+    },
+    {
+      "snr_db": 10.0,
+      "model": "Proposed PG-HOCAN",
+      "acc_pct": 85.0
+    }
+  ],
+  "speed_sweep": [
+    {
+      "speed_var_pct": 0,
+      "model": "Envelope-SVM",
+      "acc_pct": 63.06
+    },
+    {
+      "speed_var_pct": 0,
+      "model": "WDCNN + AdaBN",
+      "acc_pct": 68.06
+    },
+    {
+      "speed_var_pct": 0,
+      "model": "DRSN-CW",
+      "acc_pct": 74.17
+    },
+    {
+      "speed_var_pct": 0,
+      "model": "Spectral-DANN",
+      "acc_pct": 73.61
+    },
+    {
+      "speed_var_pct": 0,
+      "model": "w/o Order Tracking",
+      "acc_pct": 78.61
+    },
+    {
+      "speed_var_pct": 0,
+      "model": "w/o Kinematic Comb",
+      "acc_pct": 83.61
+    },
+    {
+      "speed_var_pct": 0,
+      "model": "w/o Domain Align.",
+      "acc_pct": 34.72
+    },
+    {
+      "speed_var_pct": 0,
+      "model": "Proposed PG-HOCAN",
+      "acc_pct": 81.94
+    },
+    {
+      "speed_var_pct": 10,
+      "model": "Envelope-SVM",
+      "acc_pct": 23.33
+    },
+    {
+      "speed_var_pct": 10,
+      "model": "WDCNN + AdaBN",
+      "acc_pct": 41.94
+    },
+    {
+      "speed_var_pct": 10,
+      "model": "DRSN-CW",
+      "acc_pct": 50.0
+    },
+    {
+      "speed_var_pct": 10,
+      "model": "Spectral-DANN",
+      "acc_pct": 54.17
+    },
+    {
+      "speed_var_pct": 10,
+      "model": "w/o Order Tracking",
+      "acc_pct": 67.78
+    },
+    {
+      "speed_var_pct": 10,
+      "model": "w/o Kinematic Comb",
+      "acc_pct": 79.17
+    },
+    {
+      "speed_var_pct": 10,
+      "model": "w/o Domain Align.",
+      "acc_pct": 32.22
+    },
+    {
+      "speed_var_pct": 10,
+      "model": "Proposed PG-HOCAN",
+      "acc_pct": 77.22
+    },
+    {
+      "speed_var_pct": 20,
+      "model": "Envelope-SVM",
+      "acc_pct": 17.5
+    },
+    {
+      "speed_var_pct": 20,
+      "model": "WDCNN + AdaBN",
+      "acc_pct": 31.11
+    },
+    {
+      "speed_var_pct": 20,
+      "model": "DRSN-CW",
+      "acc_pct": 30.28
+    },
+    {
+      "speed_var_pct": 20,
+      "model": "Spectral-DANN",
+      "acc_pct": 25.56
+    },
+    {
+      "speed_var_pct": 20,
+      "model": "w/o Order Tracking",
+      "acc_pct": 52.5
+    },
+    {
+      "speed_var_pct": 20,
+      "model": "w/o Kinematic Comb",
+      "acc_pct": 76.67
+    },
+    {
+      "speed_var_pct": 20,
+      "model": "w/o Domain Align.",
+      "acc_pct": 32.22
+    },
+    {
+      "speed_var_pct": 20,
+      "model": "Proposed PG-HOCAN",
+      "acc_pct": 78.61
+    },
+    {
+      "speed_var_pct": 30,
+      "model": "Envelope-SVM",
+      "acc_pct": 15.28
+    },
+    {
+      "speed_var_pct": 30,
+      "model": "WDCNN + AdaBN",
+      "acc_pct": 24.72
+    },
+    {
+      "speed_var_pct": 30,
+      "model": "DRSN-CW",
+      "acc_pct": 23.89
+    },
+    {
+      "speed_var_pct": 30,
+      "model": "Spectral-DANN",
+      "acc_pct": 46.39
+    },
+    {
+      "speed_var_pct": 30,
+      "model": "w/o Order Tracking",
+      "acc_pct": 41.11
+    },
+    {
+      "speed_var_pct": 30,
+      "model": "w/o Kinematic Comb",
+      "acc_pct": 76.67
+    },
+    {
+      "speed_var_pct": 30,
+      "model": "w/o Domain Align.",
+      "acc_pct": 29.17
+    },
+    {
+      "speed_var_pct": 30,
+      "model": "Proposed PG-HOCAN",
+      "acc_pct": 73.61
+    },
+    {
+      "speed_var_pct": 40,
+      "model": "Envelope-SVM",
+      "acc_pct": 17.22
+    },
+    {
+      "speed_var_pct": 40,
+      "model": "WDCNN + AdaBN",
+      "acc_pct": 19.72
+    },
+    {
+      "speed_var_pct": 40,
+      "model": "DRSN-CW",
+      "acc_pct": 21.11
+    },
+    {
+      "speed_var_pct": 40,
+      "model": "Spectral-DANN",
+      "acc_pct": 29.44
+    },
+    {
+      "speed_var_pct": 40,
+      "model": "w/o Order Tracking",
+      "acc_pct": 35.28
+    },
+    {
+      "speed_var_pct": 40,
+      "model": "w/o Kinematic Comb",
+      "acc_pct": 81.11
+    },
+    {
+      "speed_var_pct": 40,
+      "model": "w/o Domain Align.",
+      "acc_pct": 30.28
+    },
+    {
+      "speed_var_pct": 40,
+      "model": "Proposed PG-HOCAN",
+      "acc_pct": 78.89
+    }
+  ],
+  "learned_slip_t1_pct": [
+    0.017,
+    -0.186,
+    0.088,
+    -0.185
+  ],
+  "runtime_total_s": 1218.34
+}

@@ -1,0 +1,58 @@
+{
+  "surrogates": {
+    "MLP": {
+      "cp_rmse": 0.1593,
+      "cl_rmse": 0.1208,
+      "cd_rmse": 0.02263
+    },
+    "Standard DeepONet": {
+      "cp_rmse": 0.2178,
+      "cl_rmse": 0.1108,
+      "cd_rmse": 0.0428
+    },
+    "CR-DeepONet Ensemble": {
+      "cp_rmse": 0.2323,
+      "cl_rmse": 0.1061,
+      "cd_rmse": 0.04543
+    }
+  },
+  "optimization": {
+    "Baseline": {
+      "true_cl": -2.396,
+      "true_cd": 0.0706,
+      "true_eff": 33.93,
+      "sep_index": 0.078
+    },
+    "Untrusted DeepONet": {
+      "params": [
+        0.153,
+        0.0528,
+        0.062,
+        0.3688,
+        0.3016,
+        0.1505
+      ],
+      "pred_eff": 26757.8,
+      "true_cl": -2.713,
+      "true_cd": 0.0837,
+      "true_eff": 32.4,
+      "sep_index": 0.0
+    },
+    "Proposed Trust-Region CR-DeepONet": {
+      "params": [
+        0.1307,
+        0.0421,
+        0.022,
+        0.2566,
+        0.3153,
+        0.0668
+      ],
+      "pred_eff": 26969.42,
+      "true_cl": -2.544,
+      "true_cd": 0.0751,
+      "true_eff": 33.87,
+      "sep_index": 0.0
+    }
+  },
+  "runtime_s": 8.09
+}

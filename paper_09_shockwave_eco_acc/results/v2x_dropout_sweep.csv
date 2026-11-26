@@ -1,0 +1,17 @@
+drop_pct,controller,wh_per_km
+0,Human IDM,155.44
+0,Deterministic GLOSA,174.49
+0,Queue-Unaware Eco-MPC,160.03
+0,Proposed SI-CC-EcoACC,149.09
+20,Human IDM,155.44
+20,Deterministic GLOSA,174.49
+20,Queue-Unaware Eco-MPC,160.03
+20,Proposed SI-CC-EcoACC,149.06
+40,Human IDM,155.44
+40,Deterministic GLOSA,174.49
+40,Queue-Unaware Eco-MPC,160.03
+40,Proposed SI-CC-EcoACC,148.87
+60,Human IDM,155.44
+60,Deterministic GLOSA,174.49
+60,Queue-Unaware Eco-MPC,160.03
+60,Proposed SI-CC-EcoACC,148.83

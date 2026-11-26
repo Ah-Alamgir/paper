@@ -1,0 +1,41 @@
+speed_var_pct,model,acc_pct
+0,Envelope-SVM,63.06
+0,WDCNN + AdaBN,68.06
+0,DRSN-CW,74.17
+0,Spectral-DANN,73.61
+0,w/o Order Tracking,78.61
+0,w/o Kinematic Comb,83.61
+0,w/o Domain Align.,34.72
+0,Proposed PG-HOCAN,81.94
+10,Envelope-SVM,23.33
+10,WDCNN + AdaBN,41.94
+10,DRSN-CW,50.0
+10,Spectral-DANN,54.17
+10,w/o Order Tracking,67.78
+10,w/o Kinematic Comb,79.17
+10,w/o Domain Align.,32.22
+10,Proposed PG-HOCAN,77.22
+20,Envelope-SVM,17.5
+20,WDCNN + AdaBN,31.11
+20,DRSN-CW,30.28
+20,Spectral-DANN,25.56
+20,w/o Order Tracking,52.5
+20,w/o Kinematic Comb,76.67
+20,w/o Domain Align.,32.22
+20,Proposed PG-HOCAN,78.61
+30,Envelope-SVM,15.28
+30,WDCNN + AdaBN,24.72
+30,DRSN-CW,23.89
+30,Spectral-DANN,46.39
+30,w/o Order Tracking,41.11
+30,w/o Kinematic Comb,76.67
+30,w/o Domain Align.,29.17
+30,Proposed PG-HOCAN,73.61
+40,Envelope-SVM,17.22
+40,WDCNN + AdaBN,19.72
+40,DRSN-CW,21.11
+40,Spectral-DANN,29.44
+40,w/o Order Tracking,35.28
+40,w/o Kinematic Comb,81.11
+40,w/o Domain Align.,30.28
+40,Proposed PG-HOCAN,78.89

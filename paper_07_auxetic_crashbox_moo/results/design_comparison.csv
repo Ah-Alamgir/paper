@@ -1,0 +1,6 @@
+design,exp_SEA,min_SEA,max_PCF,mean_CFE,mass_kg
+Empty Thin-Walled Tube,18.72,9.96,110.59,0.611,0.501
+Uniform Hexagonal Honeycomb,25.21,14.54,280.67,0.543,0.903
+Uniform Re-Entrant Auxetic,31.55,19.55,311.38,0.597,0.903
+Axially-Graded Honeycomb,24.26,13.9,202.04,0.751,0.903
+Proposed Bi-Dir Auxetic-Hex,28.11,16.05,179.29,0.773,0.735

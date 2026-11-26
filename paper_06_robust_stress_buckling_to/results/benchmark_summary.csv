@@ -1,0 +1,13 @@
+benchmark,method,nom_comp,worst_comp_12,nom_smax,worst_smax_12,nom_blf,min_blf_12
+L-Bracket,Compliance SIMP,233.1715,259.0266,1.886,2.8824,0.0233,0.0213
+L-Bracket,Stress-Constrained TO,259.0526,285.3412,1.9214,2.4331,0.0221,0.0202
+L-Bracket,Deterministic Stress+Buckling TO,337.359,343.9944,2.5318,3.2623,0.0656,0.06
+L-Bracket,Proposed Robust Stress+Buckling TO,333.135,344.9169,2.4351,3.6696,0.0686,0.0621
+Compressed-Strut,Compliance SIMP,6.1656,29.4196,0.3144,0.845,0.0499,0.0499
+Compressed-Strut,Stress-Constrained TO,6.3352,30.4727,0.3005,0.8492,0.0477,0.0477
+Compressed-Strut,Deterministic Stress+Buckling TO,8.9547,14.4042,0.3344,0.6385,0.1125,0.1111
+Compressed-Strut,Proposed Robust Stress+Buckling TO,9.6583,15.0536,0.3539,0.7532,0.1466,0.139
+Control-Arm,Compliance SIMP,39.02,52.7707,0.9507,1.0566,0.1527,0.1481
+Control-Arm,Stress-Constrained TO,39.8242,54.0657,0.7649,0.8486,0.1246,0.1186
+Control-Arm,Deterministic Stress+Buckling TO,46.9429,62.3004,0.9362,1.0816,0.2679,0.2359
+Control-Arm,Proposed Robust Stress+Buckling TO,46.1281,61.3435,0.9313,1.0964,0.277,0.2281

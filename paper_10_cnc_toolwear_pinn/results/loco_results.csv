@@ -1,0 +1,13 @@
+cutter,model,rmse_um,mae_um,mono_viol_pct,cost_per_cut
+c1,SVR,20.04,17.5,44.09,0.1462
+c1,Random Forest,16.81,14.44,43.31,0.1359
+c1,Unconstrained NN,27.11,22.39,43.31,0.1437
+c1,Proposed UMI-MSSNN,78.73,73.35,0.0,0.8531
+c4,SVR,19.69,18.13,37.84,0.1316
+c4,Random Forest,19.36,17.16,32.82,0.1289
+c4,Unconstrained NN,21.28,18.69,49.03,0.1479
+c4,Proposed UMI-MSSNN,76.02,63.92,0.0,0.8531
+c6,SVR,42.22,28.66,47.06,0.1506
+c6,Random Forest,30.65,25.78,45.33,0.9184
+c6,Unconstrained NN,24.04,19.78,47.4,0.1667
+c6,Proposed UMI-MSSNN,103.88,93.04,0.0,0.9184
