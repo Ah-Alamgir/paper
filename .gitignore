@@ -21,3 +21,12 @@ __pycache__/
 .DS_Store
 *.swp
 results/cache/
+
+# Local-only Explainer Videos & Media (never push to GitHub)
+*.mp4
+*.webm
+*.mkv
+*.mov
+explainer_video_bn/
+local_videos/
+
